@@ -1,0 +1,134 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+main {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+main .principal {
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  background-color: white;
+}
+main .principal .modo-pesquisa {
+  display: flex;
+  gap: 1.25rem;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+main .principal .modo-pesquisa input[type=radio] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+main .principal .modo-pesquisa .modo-opcao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  transition: transform 0.12s ease;
+  padding: 0.25rem;
+}
+main .principal .modo-pesquisa .modo-opcao .emoji {
+  font-size: 2.2rem;
+  line-height: 1;
+  display: inline-block;
+  transform-origin: center;
+  transition: transform 0.12s ease;
+}
+main .principal .modo-pesquisa .modo-opcao .bola {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #808080;
+  background: transparent;
+  box-sizing: border-box;
+  transition: all 0.18s ease;
+}
+main .principal .modo-pesquisa .modo-opcao:hover {
+  transform: translateY(-4px);
+}
+main .principal .modo-pesquisa .modo-opcao:hover .emoji {
+  transform: scale(1.08);
+}
+main .principal .modo-pesquisa input[type=radio]:checked + .modo-opcao .bola {
+  background: #b22222;
+  border-color: #b22222;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 6px rgba(178, 34, 34, 0.12);
+}
+main .principal .modo-pesquisa input[type=radio]:checked + .modo-opcao .emoji {
+  transform: translateY(-6px) scale(1.06);
+}
+main .principal .modo-pesquisa input[type=radio]:focus + .modo-opcao .bola {
+  box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.2);
+  border-color: #3498db;
+}
+main .principal #btn {
+  font-size: 1rem;
+  color: #ffffff;
+  width: 25%;
+  height: 3vh;
+  background-color: #b22222;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+main .principal #btn:hover {
+  opacity: 0.7;
+  transition: 0.3;
+}
+main .principal #mensagem {
+  font-size: 1.1rem;
+  color: #000000;
+  margin-top: 1rem;
+  font-weight: 500;
+}
+main .principal #contador {
+  font-size: 1.1rem;
+  color: #555;
+  margin-top: 1rem;
+  font-weight: 500;
+  animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 201px) and (max-width: 500px) {
+  main .principal {
+    width: 84%;
+  }
+  main .principal .modo-pesquisa {
+    flex-direction: column;
+  }
+  main .principal #btn {
+    width: 42%;
+    height: 4vh;
+  }
+}/*# sourceMappingURL=style.css.map */
